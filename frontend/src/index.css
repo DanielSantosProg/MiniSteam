@@ -1,0 +1,19 @@
+:root {
+  --text: #ffffff;
+  --text-h: #adadad;
+  --bg:#171a21;
+  --bg-secondary: #292e37;
+  --accent: #66C0F4;
+  --accent-bg: rgba( 103, 193, 245, 0.2 );
+  --accent-border: rgba(170, 59, 255, 0.5);
+
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}

@@ -1,0 +1,7 @@
+// auth/roles.decorator.ts
+import { SetMetadata } from '@nestjs/common';
+
+export type UserRole = 'customer' | 'admin';
+export const ROLES_KEY = 'roles';
+
+export const Roles = (...roles: UserRole[]) => SetMetadata(ROLES_KEY, roles);

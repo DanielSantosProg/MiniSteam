@@ -1,0 +1,9 @@
+{
+  "name": "mini-steam",
+  "private": true,
+  "scripts": {
+    "dev:front": "npm --prefix frontend run dev",
+    "dev:back": "npm --prefix backend run start:dev",
+    "dev": "npx concurrently -n \"FRONT,BACK\" -c \"cyan,magenta\" \"npm run dev:front\" \"npm run dev:back\""
+  }
+}
