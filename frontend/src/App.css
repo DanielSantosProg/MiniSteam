@@ -36,14 +36,19 @@
 }
 
 .game-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
   padding: 22px;
+  padding-bottom: 82px;
   border: 1px solid #3a3f49;
   border-radius: 10px;
   background: var(--bg-secondary);
 }
 
 .game-card h2 {
-  margin: 0 0 12px;
+  margin: 15px 0 0 0;
 }
 
 .game-card p {
@@ -218,6 +223,20 @@
   border-color: var(--accent);
 }
 
+.game-image {
+  width: 100%;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
 .optional-label {
   color: var(--text-h);
   font-size: 0.85rem;
@@ -255,12 +274,13 @@
 }
 
 .remove-div {
-  display: flex;
-  justify-content: flex-end;
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
 }
 
 .remove-game-button {
-  margin-top: 36px;
+  margin: 0;
   padding: 9px 12px;
   border: 1px solid #8d3434;
   border-radius: 4px;
@@ -339,6 +359,7 @@
 .purchase-div {
   display: flex;
   justify-content: flex-end;
+  margin-top: auto;
   padding-top: 20px;
 }
 

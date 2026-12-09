@@ -16,6 +16,7 @@ interface CreateGameBody {
   developer: string;
   publisher: string;
   tags: string[];
+  image: string;
 }
 
 @Controller("games")
@@ -36,7 +37,8 @@ export class GamesController {
         body.price,
         body.developer,
         body.publisher,
-        body.tags
+        body.tags,
+        body.image
     );
   }
 

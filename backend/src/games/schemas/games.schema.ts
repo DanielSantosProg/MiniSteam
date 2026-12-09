@@ -19,6 +19,9 @@ export class Game {
 
   @Prop({ type:[String], default: [] })
   tags: string[];
+
+  @Prop({ required: false, trim: true})
+  image: string;
 }
 
 export const GamesSchema = SchemaFactory.createForClass(Game);

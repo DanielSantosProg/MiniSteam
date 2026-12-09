@@ -12,6 +12,7 @@ interface Game {
   developer: string;
   publisher: string;
   tags: string[];
+  image: string;
 }
 
 interface NewGame {
@@ -20,6 +21,7 @@ interface NewGame {
   developer: string;
   publisher: string;
   tags: string[];
+  image: string;
 }
 
 type UserType  = "admin" | "customer" | "guest";
@@ -44,6 +46,7 @@ function App() {
     developer: '',
     publisher: '',
     tags: '',
+    image: ''
   });
   const [isLibraryOpen, setIsLibraryOpen] = useState<boolean>(false);
   const currentUser = userProfiles[userType];
@@ -96,6 +99,7 @@ function App() {
       developer: newGame.developer.trim(),
       publisher: newGame.publisher.trim(),
       tags: newGame.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
+      image: newGame.image.trim(),
     };
 
     try {
@@ -103,7 +107,7 @@ function App() {
       const refreshedGames = await requestGames('GET', '/games');
       if (refreshedGames) {
         setIsAddGameOpen(false);
-        setNewGame({ title: '', price: '', developer: '', publisher: '', tags: '' });
+        setNewGame({ title: '', price: '', developer: '', publisher: '', tags: '', image: 'https://www.legrand.com.br/modules/custom/legrand_ecat/assets/img/no-image.png' });
       }
     } catch {
       setFormError('Could not add the game. Check the information and try again.');
@@ -195,6 +199,9 @@ function App() {
             <ul className="games-grid">
               {games.map((game) => (
                 <li className="game-card" key={game.title}>
+                  <div className='game-image'>
+                    <img src={game.image} alt="" />
+                  </div>                  
                   <h2>{game.title}</h2>
                   <p className="game-price">{game.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
                   <p><strong>Developer:</strong> <span className='game-dev'>{game.developer}</span></p>
@@ -276,6 +283,10 @@ function App() {
               <label>
                 Tags <span className="optional-label">(optional, comma separated)</span>
                 <input value={newGame.tags} onChange={(event) => setNewGame({ ...newGame, tags: event.target.value })} />
+              </label>
+              <label>
+                Image <span className="optional-label">(optional, paste the url)</span>
+                <input value={newGame.image} onChange={(event) => setNewGame({ ...newGame, image: event.target.value })} />
               </label>
               {formError && <p className="modal-error" role="alert">{formError}</p>}
               <div className="modal-actions">

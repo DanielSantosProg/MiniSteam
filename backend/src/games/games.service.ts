@@ -36,6 +36,7 @@ export class GamesService {
     developer: string,
     publisher: string,
     tags: string[],
+    image: string,
     ) {
     const cleanTitle = title.trim();
     const gameFound = await this.findByTitle(cleanTitle);
@@ -46,10 +47,11 @@ export class GamesService {
 
     return this.gameModel.create({
         title: cleanTitle,
-        price: Math.round(price),
+        price: price < 0 ? 0 : price,
         developer: developer.trim(),
         publisher: publisher.trim(),
         tags,
+        image,
     });
   }
 
@@ -69,6 +71,7 @@ export class GamesService {
         developer: gameFound.developer,
         publisher: gameFound.publisher,
         tags: gameFound.tags,
+        image: gameFound.image,
     });
   }
 
